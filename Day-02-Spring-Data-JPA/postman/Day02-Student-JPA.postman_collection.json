@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "Day-02 Student JPA API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8080" }],
+  "item": [
+    {
+      "name": "POST create student 1",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Himasri\",\n  \"department\": \"CSE\",\n  \"email\": \"himasri@example.com\",\n  \"marks\": 95.5\n}" },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "POST create student 2",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Ravi Kumar\",\n  \"department\": \"ECE\",\n  \"email\": \"ravi@example.com\",\n  \"marks\": 72.5\n}" },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "POST create student 3",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Anitha Reddy\",\n  \"department\": \"CSE\",\n  \"email\": \"anitha@example.com\",\n  \"marks\": 88\n}" },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    { "name": "GET all students", "request": { "method": "GET", "url": "{{baseUrl}}/students" } },
+    { "name": "GET student by id", "request": { "method": "GET", "url": "{{baseUrl}}/students/1" } },
+    {
+      "name": "PUT update student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Ravi Kumar\",\n  \"department\": \"ECE\",\n  \"email\": \"ravi@example.com\",\n  \"marks\": 80\n}" },
+        "url": "{{baseUrl}}/students/2"
+      }
+    },
+    { "name": "GET by department (CSE)", "request": { "method": "GET", "url": "{{baseUrl}}/students/department/CSE" } },
+    { "name": "GET by name", "request": { "method": "GET", "url": "{{baseUrl}}/students/name/Himasri" } },
+    { "name": "GET marks greater than 80", "request": { "method": "GET", "url": "{{baseUrl}}/students/marks/greater-than/80" } },
+    { "name": "DELETE student", "request": { "method": "DELETE", "url": "{{baseUrl}}/students/3" } }
+  ]
+}
