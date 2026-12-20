@@ -1,0 +1,232 @@
+{
+  "info": {
+    "name": "Day-03 JPA Advanced",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Pagination and sorting",
+      "item": [
+        {
+          "name": "Page 0, size 3",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/page?page=0&size=3"
+          }
+        },
+        {
+          "name": "Page 1, size 3",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/page?page=1&size=3"
+          }
+        },
+        {
+          "name": "Sort by name (asc)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/sorted/name?direction=asc"
+          }
+        },
+        {
+          "name": "Sort by marks (desc)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/sorted/marks?direction=desc"
+          }
+        },
+        {
+          "name": "Page sorted by marks desc",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/page?page=0&size=4&sortBy=marks&direction=desc"
+          }
+        },
+        {
+          "name": "CSE students, page 0",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/page/department/CSE?page=0&size=2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Relationships",
+      "item": [
+        {
+          "name": "Create department",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/departments",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"MECH\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create course",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/courses",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseName\": \"Spring Boot\",\n  \"credits\": 4\n}"
+            }
+          }
+        },
+        {
+          "name": "Create student with address (One-to-One)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/students?departmentId=1",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Test Student\",\n  \"email\": \"test@example.com\",\n  \"marks\": 80,\n  \"address\": {\n    \"street\": \"Benz Circle\",\n    \"city\": \"Vijayawada\",\n    \"state\": \"Andhra Pradesh\",\n    \"pincode\": \"520010\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Assign department (Many-to-One)",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/students/2/department/3"
+          }
+        },
+        {
+          "name": "Enroll in course (Many-to-Many)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/students/1/courses/3"
+          }
+        },
+        {
+          "name": "Students of department 1 (One-to-Many)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/departments/1/students"
+          }
+        },
+        {
+          "name": "Students of course 1 (Many-to-Many)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/courses/1/students"
+          }
+        },
+        {
+          "name": "All departments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/departments"
+          }
+        },
+        {
+          "name": "All courses",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/courses"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. JPQL queries",
+      "item": [
+        {
+          "name": "Marks between 70 and 90",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/jpql/marks-range?min=70&max=90"
+          }
+        },
+        {
+          "name": "Students in Java Programming",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/jpql/course/Java%20Programming"
+          }
+        },
+        {
+          "name": "Average marks",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/jpql/average-marks"
+          }
+        },
+        {
+          "name": "Count by department",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/jpql/count-by-department"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. CRUD and Day 2 queries",
+      "item": [
+        {
+          "name": "All students",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students"
+          }
+        },
+        {
+          "name": "Student by id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/1"
+          }
+        },
+        {
+          "name": "By department (derived)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/department/CSE"
+          }
+        },
+        {
+          "name": "Marks greater than 80 (derived)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/marks/greater-than/80"
+          }
+        },
+        {
+          "name": "Delete student",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/students/7"
+          }
+        }
+      ]
+    }
+  ]
+}
