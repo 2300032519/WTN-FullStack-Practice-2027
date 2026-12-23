@@ -1,0 +1,105 @@
+{
+  "info": {
+    "name": "Day-12 Kafka events",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Student registration -> Kafka -> Marks Service",
+      "item": [
+        {
+          "name": "1. GET registered students in Marks Service (before)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8087/marks/registered-students"
+          }
+        },
+        {
+          "name": "2. POST register a student (Student Service, producer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8085/students",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Kafka Student\",\n  \"email\": \"kafka.student@example.com\",\n  \"departmentId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "3. GET registered students in Marks Service (the new student appears)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8087/marks/registered-students"
+          }
+        },
+        {
+          "name": "4. POST same email again (409, no second event)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8085/students",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Kafka Student\",\n  \"email\": \"kafka.student@example.com\",\n  \"departmentId\": 1\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
