@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Anitha Reddy",
+    "department": "CSE",
+    "email": "anitha@example.com",
+    "averageMarks": 86.33
+  },
+  {
+    "id": 2,
+    "name": "Ravi Kumar",
+    "department": "ECE",
+    "email": "ravi@example.com",
+    "averageMarks": 72
+  },
+  {
+    "id": 3,
+    "name": "Suresh Babu",
+    "department": "IT",
+    "email": "suresh@example.com",
+    "averageMarks": 65
+  },
+  {
+    "id": 4,
+    "name": "Priya Sharma",
+    "department": "CSE",
+    "email": "priya@example.com",
+    "averageMarks": 88
+  },
+  {
+    "id": 5,
+    "name": "Kiran Teja",
+    "department": "ECE",
+    "email": "kiran@example.com",
+    "averageMarks": 78
+  },
+  {
+    "id": 6,
+    "name": "Divya Sree",
+    "department": "CSE",
+    "email": "divya@example.com",
+    "averageMarks": 92.5
+  }
+]

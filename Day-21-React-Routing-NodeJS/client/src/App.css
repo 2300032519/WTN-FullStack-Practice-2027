@@ -1,0 +1,164 @@
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #1d4ed8;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.navbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.navbar a {
+  color: #dbeafe;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.navbar a:hover {
+  background: #1e40af;
+}
+
+.navbar a.active {
+  background: #1e3a8a;
+  color: #fff;
+}
+
+.navbar .actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.navbar button {
+  background: #1e40af;
+}
+
+.subnav {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+
+.subnav a {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #1f2937;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.subnav a.active {
+  background: #2563eb;
+  color: #fff;
+}
+
+a {
+  color: #2563eb;
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.data th,
+table.data td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats .value {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.login-form {
+  display: grid;
+  gap: 12px;
+  max-width: 360px;
+}
+
+.login-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.error {
+  color: #dc2626;
+  margin: 0;
+}
+
+.spaced {
+  margin-top: 16px;
+}
+
+/* ---- dark theme (set by ThemeProvider on the <html> element) ---- */
+:root[data-theme='dark'] {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+:root[data-theme='dark'] .card,
+:root[data-theme='dark'] table.data {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+:root[data-theme='dark'] table.data th,
+:root[data-theme='dark'] table.data td {
+  border-color: #334155;
+}
+
+:root[data-theme='dark'] .muted {
+  color: #94a3b8;
+}
+
+:root[data-theme='dark'] input,
+:root[data-theme='dark'] select {
+  background: #0f172a;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+:root[data-theme='dark'] a {
+  color: #93c5fd;
+}
+
+:root[data-theme='dark'] .subnav a {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+:root[data-theme='dark'] .subnav a.active {
+  background: #2563eb;
+}
+
+:root[data-theme='dark'] button.secondary {
+  background: #334155;
+  color: #f1f5f9;
+}

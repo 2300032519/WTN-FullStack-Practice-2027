@@ -1,0 +1,15 @@
+{
+  "name": "day-21-node-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Node.js basics: http server, modules, buffers, streams, file system",
+  "scripts": {
+    "http": "node 01-http-server.js",
+    "modules": "node 02-modules/modules.js",
+    "buffers": "node 03-buffers.js",
+    "streams": "node 04-streams.js",
+    "fs": "node 05-fs.js",
+    "students": "node 06-students-server.js"
+  }
+}
