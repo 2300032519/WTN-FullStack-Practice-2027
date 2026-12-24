@@ -1,0 +1,80 @@
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.tabs button {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+
+.tabs button.active {
+  background: #2563eb;
+  color: #fff;
+}
+
+.student-form {
+  display: grid;
+  gap: 14px;
+  max-width: 460px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field > label,
+.field legend {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+fieldset.field {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.radio-row {
+  display: flex;
+  gap: 16px;
+}
+
+.radio-row label {
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.field input[aria-invalid='true'],
+.field select[aria-invalid='true'] {
+  border-color: #dc2626;
+}
+
+.error {
+  margin: 0;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+table.registrations {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+table.registrations th,
+table.registrations td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.hint {
+  margin-top: 0;
+}
