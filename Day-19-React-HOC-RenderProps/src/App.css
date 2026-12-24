@@ -1,0 +1,37 @@
+.spaced {
+  margin: 12px 0;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.log {
+  margin: 8px 0 0;
+  padding: 10px 10px 10px 32px;
+  min-height: 24px;
+  max-height: 240px;
+  overflow: auto;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+}
+
+.tracker {
+  margin-top: 16px;
+  padding: 24px;
+  border: 2px dashed #94a3b8;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+code {
+  background: #e5e7eb;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
