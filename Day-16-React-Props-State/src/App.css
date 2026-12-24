@@ -1,0 +1,32 @@
+.student-card p {
+  margin: 2px 0;
+}
+
+.student-card .badge {
+  margin-top: 8px;
+}
+
+.counter .count {
+  font-size: 40px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.calc-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.search-results {
+  margin-top: 16px;
+}
