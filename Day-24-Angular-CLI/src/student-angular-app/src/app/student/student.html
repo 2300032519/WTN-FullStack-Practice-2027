@@ -1,0 +1,12 @@
+<section>
+  <h2>Students</h2>
+  <table>
+    <tr><th>ID</th><th>Name</th><th>Department</th><th>Email</th><th>Marks</th></tr>
+    @for (s of students; track s.studentId) {
+      <tr>
+        <td>{{ s.studentId }}</td><td>{{ s.studentName }}</td><td>{{ s.department }}</td>
+        <td>{{ s.email }}</td><td>{{ s.marks }}</td>
+      </tr>
+    }
+  </table>
+</section>
