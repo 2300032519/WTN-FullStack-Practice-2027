@@ -1,0 +1,43 @@
+<section>
+  <h2>Student Directory</h2>
+  <label>Department
+    <select [(ngModel)]="department">
+      @for (d of departments; track d) { <option [value]="d">{{ d }}</option> }
+    </select>
+  </label>
+
+  @if (filtered.length > 0) {
+    <table>
+      <tr><th>Name</th><th>Email</th><th>Department</th><th>Joined</th><th>Fee</th><th>Marks</th><th>Result</th></tr>
+      @for (s of filtered; track s.studentId) {
+        <tr [ngClass]="{ fail: s.marks < 40 }">
+          <td>{{ s.studentName | uppercase }}</td>
+          <td>{{ s.email | lowercase }}</td>
+          <td>
+            @switch (s.department) {
+              @case ('CSE') { Computer Science }
+              @case ('ECE') { Electronics }
+              @default { Information Technology }
+            }
+          </td>
+          <td>{{ s.joinedOn | date: 'dd MMM yyyy' }}</td>
+          <td>{{ s.fee | currency: 'INR' }}</td>
+          <td>{{ s.marks | number: '1.2-2' }}</td>
+          <td [ngStyle]="{ color: s.marks >= 40 ? 'green' : 'red' }">{{ s.marks >= 40 ? 'Pass' : 'Fail' }}</td>
+        </tr>
+      }
+    </table>
+  } @else {
+    <p>No students in this department.</p>
+  }
+
+  <h3>Traditional directives</h3>
+  <ul>
+    <li *ngFor="let s of filtered" [ngSwitch]="s.department">
+      {{ s.studentName }}
+      <span *ngSwitchCase="'CSE'">(Computer Science)</span>
+      <span *ngSwitchDefault>({{ s.department }})</span>
+      <b *ngIf="s.marks >= 85"> Distinction</b>
+    </li>
+  </ul>
+</section>

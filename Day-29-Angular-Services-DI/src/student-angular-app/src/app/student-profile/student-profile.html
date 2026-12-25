@@ -1,0 +1,8 @@
+<article>
+  <h2>Student Profile</h2>
+  <p><b>ID:</b> {{ student.studentId }}</p>
+  <p><b>Name:</b> {{ student.studentName }}</p>
+  <p><b>Department:</b> {{ student.department }}</p>
+  <p><b>Email:</b> <a [href]="'mailto:' + student.email">{{ student.email }}</a></p>
+  <p><b>Marks:</b> {{ student.marks }}</p>
+</article>

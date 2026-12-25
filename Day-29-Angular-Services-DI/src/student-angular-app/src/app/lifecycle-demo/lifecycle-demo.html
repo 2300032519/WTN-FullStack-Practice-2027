@@ -1,0 +1,11 @@
+<section>
+  <h2>Lifecycle Methods</h2>
+  <p>Open the browser console (F12) to see the logs.</p>
+  <button (click)="next()">Change student</button>
+  <button (click)="toggle()">{{ visible ? 'Destroy' : 'Create' }} child</button>
+  @if (visible) {
+    <app-lifecycle-child [studentName]="students[index]">
+      <small>This line is projected content.</small>
+    </app-lifecycle-child>
+  }
+</section>
