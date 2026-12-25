@@ -1,0 +1,34 @@
+<section>
+  <h2>Students ({{ students.length }})</h2>
+  <label>Find by ID <input type="number" [(ngModel)]="searchId"></label>
+  <button (click)="view(searchId)">Find</button>
+  <p>{{ message }}</p>
+
+  <table>
+    <tr><th>ID</th><th>Name</th><th>Department</th><th>Marks</th><th>Actions</th></tr>
+    @for (s of students; track s.studentId) {
+      <tr>
+        <td>{{ s.studentId }}</td><td>{{ s.studentName }}</td><td>{{ s.department }}</td><td>{{ s.marks }}</td>
+        <td>
+          <button [disabled]="s.studentId === selected?.studentId" (click)="view(s.studentId)">View</button>
+          <button (click)="remove(s.studentId)">Delete</button>
+        </td>
+      </tr>
+    }
+  </table>
+
+  <h3>Add student</h3>
+  <label>Name <input [(ngModel)]="newStudent.studentName"></label>
+  <label>Department <input [(ngModel)]="newStudent.department"></label>
+  <label>Email <input [(ngModel)]="newStudent.email"></label>
+  <label>Marks <input type="number" [(ngModel)]="newStudent.marks"></label>
+  <button (click)="add()">Add</button>
+
+  @if (selected) {
+    <h3>Edit selected student</h3>
+    <label>Name <input [(ngModel)]="selected.studentName"></label>
+    <label>Marks <input type="number" [(ngModel)]="selected.marks"></label>
+    <button (click)="update()">Update</button>
+    <app-student-profile [student]="selected" />
+  }
+</section>
