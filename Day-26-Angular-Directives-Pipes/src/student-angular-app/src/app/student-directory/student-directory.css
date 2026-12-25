@@ -1,0 +1,3 @@
+table { border-collapse: collapse; margin-top: 0.5rem; }
+th, td { border: 1px solid #ccc; padding: 6px 12px; }
+.fail { background: #fde2e2; color: #111; }
