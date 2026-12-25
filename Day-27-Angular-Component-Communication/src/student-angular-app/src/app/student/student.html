@@ -1,0 +1,21 @@
+<section>
+  <!-- Interpolation -->
+  <h2>Students ({{ students.length }})</h2>
+  <table>
+    <tr><th>ID</th><th>Name</th><th>Department</th><th>Marks</th><th>Action</th></tr>
+    @for (s of students; track s.studentId) {
+      <tr>
+        <td>{{ s.studentId }}</td><td>{{ s.studentName }}</td><td>{{ s.department }}</td><td>{{ s.marks }}</td>
+        <!-- Property binding [ ] and event binding ( ) -->
+        <td><button [disabled]="s === selected" (click)="select(s)">View</button></td>
+      </tr>
+    }
+  </table>
+
+  <h2>Edit selected student</h2>
+  <!-- Two-way binding [( )] -->
+  <label>Name <input [(ngModel)]="selected.studentName"></label>
+  <label>Marks <input type="number" [(ngModel)]="selected.marks"></label>
+
+  <app-student-profile [student]="selected" />
+</section>

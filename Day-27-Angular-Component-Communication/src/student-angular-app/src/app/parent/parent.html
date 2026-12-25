@@ -1,0 +1,18 @@
+<section>
+  <h2>Parent Component</h2>
+
+  <app-child [student]="students[0]" (studentSelected)="onSelected($event)" />
+
+  <h3>Student Cards</h3>
+  <div class="cards">
+    @for (s of students; track s.studentId) {
+      <app-student-card [student]="s" (studentSelected)="onSelected($event)" />
+    }
+  </div>
+
+  @if (selected) {
+    <p><b>Parent received:</b> {{ selected.studentName }} (ID {{ selected.studentId }}, {{ selected.department }})</p>
+  } @else {
+    <p>No student selected yet.</p>
+  }
+</section>
